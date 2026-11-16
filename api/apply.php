@@ -69,7 +69,7 @@ try {
         'customer_email' => $app['Email'],
         'client_reference_id' => $appId,
         'line_items' => [['price' => $item['price'], 'quantity' => 1]],
-        'cancel_url' => $site . '/apply.html?canceled=1',
+        'cancel_url' => $site . '/apply?canceled=1',
         'metadata' => ['flow' => 'bootcamp', 'application_id' => $appId, 'cohort' => $app['Cohort']],
         'payment_intent_data' => [
             'description' => 'Spiritual Growth Bootcamp application (' . $app['Cohort'] . ')',

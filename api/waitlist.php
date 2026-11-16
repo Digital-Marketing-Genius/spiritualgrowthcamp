@@ -56,7 +56,7 @@ $site = rtrim($cfg['site_url'], '/');
 // Sender (best effort)
 $inSender = false;
 if (!empty($cfg['sender_api_token'])) {
-    $group = $cfg['sender_group_' . $key] ?? sgc_sender_group_by_title($prog['sender_group']);
+    $group = $cfg['sender_group_' . $key] ?? ($prog['sender_group_id'] ?? null) ?: sgc_sender_group_by_title($prog['sender_group']);
     if ($group) {
         $f = ['{$country}' => $rec['country']];
         if (!empty($rec['hope'])) $f['{$expectations}'] = $rec['hope'];
@@ -87,7 +87,7 @@ if ($partner) {
     sgc_mail($rec['email'], 'You are on the ' . $prog['name'] . ' waitlist',
         '<h1 style="font-family:Georgia,serif;font-weight:normal">You are on the list, ' . h($rec['firstname']) . '.</h1>'
         . '<p>Thank you for joining the waitlist for the <b>' . h($prog['name']) . '</b>. We will email you as soon as enrolment opens, with the start date and everything you need to prepare.</p>'
-        . '<p>In the meantime, explore the <a href="' . h($site) . '/bookstore.html" style="color:#C21B1B">bookstore</a> or the <a href="' . h($site) . '/bootcamp.html" style="color:#C21B1B">Spiritual Growth Bootcamp</a>.</p>');
+        . '<p>In the meantime, explore the <a href="' . h($site) . '/bookstore" style="color:#C21B1B">bookstore</a> or the <a href="' . h($site) . '/bootcamp.html" style="color:#C21B1B">Spiritual Growth Bootcamp</a>.</p>');
 }
 
 // Alert to admin

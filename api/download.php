@@ -13,7 +13,7 @@ function fail(string $msg, int $code = 404): void {
        . '<body style="margin:0;background:#050A14;color:#F2EFE9;font-family:Arial,Helvetica,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px">'
        . '<div style="max-width:440px;text-align:center"><p style="letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#E33A2C">School of Spiritual Growth</p>'
        . '<h1 style="font-weight:300">' . h($msg) . '</h1><p style="color:rgba(242,239,233,.65)">Reply to your order email or write to hello@spiritualgrowthcamp.com and we will help.</p>'
-       . '<p><a href="/bookstore.html" style="color:#F2EFE9">Back to the bookstore</a></p></div></body>';
+       . '<p><a href="/bookstore" style="color:#F2EFE9">Back to the bookstore</a></p></div></body>';
     exit;
 }
 

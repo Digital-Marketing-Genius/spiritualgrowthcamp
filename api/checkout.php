@@ -20,7 +20,7 @@ try {
         $session = stripe_request('POST', 'checkout/sessions', sgc_checkout_params([
             'mode' => 'subscription',
             'line_items' => [['price' => $item['price'], 'quantity' => 1]],
-            'cancel_url' => $site . '/through-the-bible.html?canceled=1',
+            'cancel_url' => $site . '/through-the-bible?canceled=1',
             'metadata' => ['flow' => 'through-the-bible'],
             'subscription_data' => ['metadata' => ['flow' => 'through-the-bible']],
             'integration_identifier' => 'sgc_bible_app_gqhnszlt',
@@ -74,7 +74,7 @@ try {
         'mode' => 'payment',
         'customer_creation' => 'always',
         'line_items' => $lineItems,
-        'cancel_url' => $site . '/bookstore.html?canceled=1',
+        'cancel_url' => $site . '/bookstore?canceled=1',
         'metadata' => ['flow' => 'ebooks'],
         'adaptive_pricing' => ['enabled' => true],
         'integration_identifier' => 'sgc_ebooks_xtbaguty',

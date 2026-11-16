@@ -118,7 +118,7 @@ function sgc_send_ebook_links(string $email, array $skus, string $ref, bool $fre
         '<h1 style="font-family:Georgia,serif;font-weight:normal">Your ' . (count($skus) > 1 ? 'books are' : 'book is') . ' ready.</h1>'
         . '<p>' . ($free ? 'Thank you for your interest. Here is your free ebook:' : 'Thank you for your order. Download your ebooks below:') . '</p><ul style="padding-left:18px">' . $list . '</ul>'
         . '<p style="font-size:13px;color:#666">These links work for ' . (int)$cfg['download_days'] . ' days. Please save the files to your device.</p>'
-        . '<p style="font-size:14px">More books by Tayo Alofun: <a href="' . h(rtrim($cfg['site_url'], '/')) . '/bookstore.html" style="color:#C21B1B">spiritualgrowthcamp.com/bookstore</a></p>');
+        . '<p style="font-size:14px">More books by Tayo Alofun: <a href="' . h(rtrim($cfg['site_url'], '/')) . '/bookstore" style="color:#C21B1B">spiritualgrowthcamp.com/bookstore</a></p>');
 }
 
 function sgc_item(string $sku): ?array {
@@ -448,7 +448,7 @@ function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'
 function sgc_checkout_params(array $extra): array {
     $cfg = sgc_config();
     $p = [
-        'success_url' => rtrim($cfg['site_url'], '/') . '/thank-you.html?session_id={CHECKOUT_SESSION_ID}',
+        'success_url' => rtrim($cfg['site_url'], '/') . '/thank-you?session_id={CHECKOUT_SESSION_ID}',
         'allow_promotion_codes' => true,
         'billing_address_collection' => 'auto',
     ];
