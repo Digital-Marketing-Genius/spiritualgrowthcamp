@@ -5,7 +5,8 @@
  const FREE_DAYS=7,ACTIVE=['active','trialing','past_due'];
  let uid=null,row=null,loaded=false,busy=false,problem='';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const active=()=>!!row&&ACTIVE.includes(row.status)&&(!row.current_period_end||new Date(row.current_period_end).getTime()>Date.now()-3*86400000);
+ const LIVE=(window.TTB_CONFIG||{}).stripeLive!==false;
+ const active=()=>!!row&&ACTIVE.includes(row.status)&&(!LIVE||row.livemode===true)&&(!row.current_period_end||new Date(row.current_period_end).getTime()>Date.now()-3*86400000);
  const fmt=d=>d?new Date(d).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}):'';
  const INTENT='through-the-bible:intent';
  const wantsCheckout=()=>{try{const v=JSON.parse(localStorage.getItem(INTENT)||'null');return !!v&&v.kind==='checkout'&&Date.now()-v.at<86400000;}catch{return false;}};
@@ -16,7 +17,7 @@
  async function refresh(){
   const client=TTB_CLOUD.client,session=TTB_CLOUD.session;
   if(!client||!session){row=null;loaded=true;rerender();return;}
-  const {data,error}=await client.from('memberships').select('status,current_period_end,cancel_at_period_end').eq('user_id',session.user.id).maybeSingle();
+  const {data,error}=await client.from('memberships').select('status,current_period_end,cancel_at_period_end,livemode').eq('user_id',session.user.id).maybeSingle();
   const was=active();
   if(error){problem='Your membership status could not be loaded.';}else{row=data;problem='';}
   if(active()&&!was&&TTB_CLOUD.refreshContent)await TTB_CLOUD.refreshContent();

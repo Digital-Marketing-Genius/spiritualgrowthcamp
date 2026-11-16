@@ -10,7 +10,7 @@ sgc_require_same_origin_post();
 $user = ttb_reader();
 if (!$user) sgc_json(['error' => 'Please sign in first.'], 401);
 $row = ttb_membership($user['id']);
-if (empty($row['stripe_customer_id'])) sgc_json(['error' => 'No membership found for this account.'], 404);
+if (empty($row['stripe_customer_id']) || (bool)($row['livemode'] ?? false) !== sgc_livemode()) sgc_json(['error' => 'No membership found for this account.'], 404);
 
 try {
     $p = stripe_request('POST', 'billing_portal/sessions', ['customer' => $row['stripe_customer_id'], 'return_url' => ttb_app_url() . '#profile']);

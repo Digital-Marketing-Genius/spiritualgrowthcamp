@@ -64,6 +64,8 @@ function ttb_membership(string $userId): ?array {
 
 function ttb_is_active(?array $row): bool {
     if (!$row || !in_array($row['status'] ?? '', TTB_ACTIVE, true)) return false;
+    // A test-mode membership never counts on the live site (and the reverse).
+    if ((bool)($row['livemode'] ?? false) !== sgc_livemode()) return false;
     if (empty($row['current_period_end'])) return true;
     return strtotime($row['current_period_end']) > time() - 3 * 86400;
 }

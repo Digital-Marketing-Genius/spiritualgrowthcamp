@@ -25,7 +25,7 @@ $params = sgc_checkout_params([
     'cancel_url' => $app . '?membership=canceled#profile',
     'integration_identifier' => 'sgc_bible_app_gqhnszlt',
 ]);
-if (!empty($existing['stripe_customer_id'])) $params['customer'] = $existing['stripe_customer_id'];
+if (!empty($existing['stripe_customer_id']) && (bool)($existing['livemode'] ?? false) === sgc_livemode()) $params['customer'] = $existing['stripe_customer_id'];
 elseif (!empty($user['email'])) $params['customer_email'] = $user['email'];
 
 try {
