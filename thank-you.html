@@ -70,6 +70,20 @@ blockquote{font-family:var(--f-serif);font-style:italic;color:var(--muted);max-w
 blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px}
 
 </style>
+<style id="give-css">
+.btn-give{position:relative;background:linear-gradient(135deg,#E33A2C,#C21B1B);color:#F2EFE9;box-shadow:0 0 0 0 rgba(227,58,44,.55);animation:givePulse 2.6s ease-out infinite}
+.btn-give svg{width:15px;height:15px;flex:none}
+.btn-give:hover{background:linear-gradient(135deg,#F04A3C,#D02222);transform:translateY(-2px);box-shadow:0 10px 36px rgba(194,27,27,.55);animation:none}
+@keyframes givePulse{0%{box-shadow:0 0 0 0 rgba(227,58,44,.55)}70%{box-shadow:0 0 0 12px rgba(227,58,44,0)}100%{box-shadow:0 0 0 0 rgba(227,58,44,0)}}
+@media (prefers-reduced-motion:reduce){.btn-give{animation:none}}
+.give-slot{padding:16px 20px 4px}
+.give-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(227,58,44,.95),rgba(150,16,20,.95));color:#F2EFE9;box-shadow:0 12px 30px rgba(194,27,27,.35);transition:transform .25s,box-shadow .25s}
+.give-item:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(194,27,27,.5)}
+.give-item>svg:first-child{width:22px;height:22px;flex:none}
+.give-item b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.give-item small{display:block;font-size:13px;opacity:.85;line-height:1.35}
+.give-item .go{width:16px;height:16px;margin-left:auto;flex:none}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NL8KJXQK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
@@ -85,7 +99,7 @@ blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-s
    <a class="lnk" href="/bootcamp">Bootcamp</a>
    <a class="lnk" href="/bookstore">Bookstore</a>
    <a class="lnk" href="/through-the-bible">Bible App</a>
-   <a class="btn btn-red" href="/apply">Apply</a>
+   <a class="btn btn-give" href="/give"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4.3.4.9.4 1.2 0 .8-1.2 2.2-2.4 4.4-2.4 3.9 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21Z"/></svg><span>Give</span></a>
   </nav>
  </div>
 </header>
@@ -131,6 +145,7 @@ blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-s
   <button class="sm-d-close" id="smClose" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
  </div>
  <div class="sm-d-body">
+  <div class="give-slot"><a class="give-item" href="/give"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4.3.4.9.4 1.2 0 .8-1.2 2.2-2.4 4.4-2.4 3.9 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21Z"/></svg><span><b>Give</b><small>Give monthly or sponsor a student</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="sm-d-group">
    <h4>Foundations</h4>
    <a class="sm-d-item" href="/bootcamp"><svg><use href="#i-sprout"/></svg><span><b>Spiritual Growth Bootcamp</b><small>90 days online, cohort-based</small></span><svg class="chev"><use href="#i-chev"/></svg></a>
@@ -182,7 +197,7 @@ blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-s
  <div class="wrap">
   <div class="foot-row">
    <nav aria-label="Footer">
-    <a href="/">Home</a><a href="/bootcamp">Bootcamp</a><a href="/apply">Apply</a><a href="/bookstore">Bookstore</a><a href="/through-the-bible">Through the Bible App</a>
+    <a href="/">Home</a><a href="/bootcamp">Bootcamp</a><a href="/apply">Apply</a><a href="/give">Give</a><a href="/bookstore">Bookstore</a><a href="/through-the-bible">Through the Bible App</a>
    </nav>
    <span style="font-size:14px;color:rgba(5,10,20,.6)">hello@spiritualgrowthcamp.com</span>
   </div>
@@ -198,6 +213,8 @@ blockquote cite{display:block;font-family:var(--f-mono);font-style:normal;font-s
     bootcamp:{label:'Application received',title:'You have <em class="s">applied.</em>',text:'Your application and $50 payment are confirmed.',next:['We have emailed your confirmation to EMAIL.','We review every application personally and will email you a decision before the cohort begins.','If you are not accepted, your $50 is refunded in full.'],cta:['Read about the Bootcamp','/bootcamp']},
     ebooks:{label:'Order complete',title:'Your books are <em class="s">ready.</em>',text:'Thank you for your order.',next:['Download links have been emailed to EMAIL.','Links work for 30 days, so save the files to your device.','Nothing in your inbox after a few minutes? Check spam, or write to hello@spiritualgrowthcamp.com.'],cta:['Back to the bookstore','/bookstore']},
     'through-the-bible':{label:'Subscription active',title:'Welcome <em class="s">aboard.</em>',text:'Your Through the Bible App subscription is active.',next:['A confirmation has been emailed to EMAIL.','Your subscription renews once a year. You can cancel any time.'],cta:['Explore the bookstore','/bookstore']},
+    give:{label:'Gift received',title:'Thank you for <em class="s">giving.</em>',text:'Your gift to the School of Spiritual Growth has been received.',next:['A thank-you and receipt have been emailed to EMAIL.','Your generosity helps believers around the world grow in the Word, in prayer and in faith.','Monthly gifts can be changed or cancelled at any time.'],cta:['Back to the homepage','/']},
+    sponsor:{label:'Sponsorship received',title:'You gave someone a <em class="s">place.</em>',text:'Your sponsorship has been received.',next:['A thank-you and receipt have been emailed to EMAIL.','If you named someone, we will contact them to help them enrol.','"God loves a cheerful giver." 2 Corinthians 9:7'],cta:['Explore the programmes','/#programmes']},
     'school-of-prayer':{label:'Enrolment complete',title:'Welcome to the <em class="s">School of Prayer.</em>',text:'Your place is confirmed.',next:['A confirmation has been emailed to EMAIL.','We will email your access details before the programme begins.'],cta:['Explore the bookstore','/bookstore']}
   };
   try{ localStorage.removeItem('sgc_cart'); sessionStorage.removeItem('sgc_apply_draft'); }catch(e){}

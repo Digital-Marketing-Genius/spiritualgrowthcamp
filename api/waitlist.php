@@ -83,11 +83,19 @@ if ($partner) {
         . '<p>We have received your request to host the School of the Spirit in ' . h($rec['city']) . ', ' . h($rec['country']) . '.</p>'
         . '<p>Our team will contact you to talk about your vision, dates, venue and next steps. Sending a request does not commit you to anything.</p>'
         . '<p style="font-style:italic;color:#555">"But ye shall receive power, after that the Holy Ghost is come upon you." Acts 1:8</p>');
+} elseif (!empty($prog['register'])) {
+    // Open, free registration (School of Prayer).
+    sgc_mail($rec['email'], 'You are registered for the ' . $prog['name'],
+        '<h1 style="font-family:Georgia,serif;font-weight:normal">You are registered, ' . h($rec['firstname']) . '.</h1>'
+        . '<p>Thank you for registering for the <b>' . h($prog['name']) . '</b>, a free 40-day programme starting <b>' . h($prog['starts'] ?? '') . '</b>.</p>'
+        . '<p>Every day we will gather online to read the New Testament together, cover to cover, followed by a short teaching on prayer and a one-hour prayer session. We will email you the details of the daily gathering before we begin.</p>'
+        . '<p>The companion book, <a href="' . h($site) . '/bookstore" style="color:#C21B1B">Pray Until Something Happens</a>, is optional.</p>'
+        . '<p style="font-style:italic;color:#555">"Lord, teach us to pray." Luke 11:1</p>');
 } else {
     sgc_mail($rec['email'], 'You are on the ' . $prog['name'] . ' waitlist',
         '<h1 style="font-family:Georgia,serif;font-weight:normal">You are on the list, ' . h($rec['firstname']) . '.</h1>'
         . '<p>Thank you for joining the waitlist for the <b>' . h($prog['name']) . '</b>. We will email you as soon as enrolment opens, with the start date and everything you need to prepare.</p>'
-        . '<p>In the meantime, explore the <a href="' . h($site) . '/bookstore" style="color:#C21B1B">bookstore</a> or the <a href="' . h($site) . '/bootcamp.html" style="color:#C21B1B">Spiritual Growth Bootcamp</a>.</p>');
+        . '<p>In the meantime, explore the <a href="' . h($site) . '/bookstore" style="color:#C21B1B">bookstore</a> or the <a href="' . h($site) . '/bootcamp" style="color:#C21B1B">Spiritual Growth Bootcamp</a>.</p>');
 }
 
 // Alert to admin
@@ -96,7 +104,7 @@ foreach ($rec as $k => $v) {
     if (is_bool($v)) $v = $v ? 'yes' : 'no';
     $rows .= '<tr><td style="padding:4px 8px;color:#666;vertical-align:top">' . h($k) . '</td><td style="padding:4px 8px">' . nl2br(h($v)) . '</td></tr>';
 }
-sgc_mail($cfg['admin_email'], ($partner ? 'New School of the Spirit partnership request: ' : 'New ' . $prog['name'] . ' waitlist sign-up: ') . $rec['firstname'] . ' ' . $rec['lastname'],
+sgc_mail($cfg['admin_email'], ($partner ? 'New School of the Spirit partnership request: ' : 'New ' . $prog['name'] . (!empty($prog['register']) ? ' registration: ' : ' waitlist sign-up: ')) . $rec['firstname'] . ' ' . $rec['lastname'],
     '<table style="border-collapse:collapse;font-size:14px">' . $rows . '</table>'
     . ($inSender ? '' : '<p><b>Not added to Sender.</b> Create a Sender group named "' . h($prog['sender_group']) . '" and add this person manually.</p>'));
 

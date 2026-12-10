@@ -16,6 +16,7 @@
  * All fulfilment happens here, never on the thank-you page.
  */
 require __DIR__ . '/_lib.php';
+const SGC_SENDER_GIVERS_GROUP = 'dR76DO'; // Sender group "Givers & Sponsors"
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); exit; }
 
@@ -71,7 +72,9 @@ try {
                 ttb_sync_subscription($obj); // throws on failure so Stripe retries
             }
             if ($type === 'customer.subscription.deleted') {
-                sgc_mail($cfg['admin_email'], 'Through the Bible App subscription ended', '<p>Subscription <b>' . h($obj['id']) . '</b> has ended.</p>');
+                $isGift = ($obj['metadata']['flow'] ?? '') === 'give';
+                sgc_mail($cfg['admin_email'], $isGift ? 'A monthly gift has ended' : 'Through the Bible App subscription ended',
+                    '<p>' . ($isGift ? 'Monthly gift' : 'Subscription') . ' <b>' . h($obj['id']) . '</b> has ended.</p>');
             }
             break;
 
@@ -185,8 +188,67 @@ function fulfil_checkout_session(string $sessionId): void {
         sgc_mail($email, 'Your Through the Bible App subscription',
             '<h1 style="font-family:Georgia,serif;font-weight:normal">Welcome aboard.</h1><p>Your annual subscription to the Through the Bible App is active. It renews automatically each year; you can cancel any time from the "Manage subscription" link on spiritualgrowthcamp.com.</p>');
         sgc_mail($cfg['admin_email'], 'New Through the Bible App subscriber', '<p>' . h($name) . ' (' . h($email) . ') subscribed.</p>');
+    } elseif ($flow === 'give' || $flow === 'sponsor') {
+        fulfil_gift($session, $order);
     } else {
         sgc_log('webhook', 'Paid session with unknown flow', ['session' => $sessionId]);
+    }
+}
+
+function fulfil_gift(array $session, array $order): void {
+    $cfg = sgc_config();
+    $m = $session['metadata'] ?? [];
+    $amount = '$' . number_format(((int)($order['amount_total'] ?? 0)) / 100, 2) . ' ' . strtoupper((string)($order['currency'] ?? 'usd'));
+    $first = strtok((string)$order['name'], ' ') ?: 'friend';
+    $site = rtrim($cfg['site_url'], '/');
+    $verse = '<p style="font-style:italic;color:#555">"Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver." 2 Corinthians 9:7</p>';
+    $manage = !empty($cfg['giving_portal_url'])
+        ? '<p>You can change or cancel your monthly gift at any time here: <a href="' . h($cfg['giving_portal_url']) . '" style="color:#C21B1B">manage my monthly gift</a>.</p>'
+        : '<p>To change or cancel your monthly gift at any time, simply reply to this email.</p>';
+
+    if ($m['flow'] === 'give') {
+        $monthly = ($m['frequency'] ?? '') === 'monthly';
+        sgc_mail($order['email'], $monthly ? 'Thank you for your monthly gift' : 'Thank you for your gift',
+            '<h1 style="font-family:Georgia,serif;font-weight:normal">Thank you, ' . h($first) . '.</h1>'
+            . '<p>We have received your ' . ($monthly ? 'monthly gift of <b>' . h($amount) . '</b>' : 'gift of <b>' . h($amount) . '</b>') . ' to the School of Spiritual Growth.</p>'
+            . '<p>Your generosity helps believers around the world grow in the Word, in prayer and in faith, through the Bootcamp, the Advance programmes and free resources.</p>'
+            . ($monthly ? $manage : '') . $verse);
+        sgc_mail($cfg['admin_email'], 'New ' . ($monthly ? 'monthly ' : '') . 'gift: ' . $amount . ' from ' . $order['name'],
+            '<p>' . h($order['name']) . ' (' . h($order['email']) . ') gave <b>' . h($amount) . '</b>' . ($monthly ? ' per month' : '') . '.</p>');
+    } else {
+        $prog = $m['programme_name'] ?? 'a programme';
+        $place = ($m['mode'] ?? '') === 'place';
+        $who = $m['sponsee_name'] ?? '';
+        $whoEmail = $m['sponsee_email'] ?? '';
+        $places = (int)($m['places'] ?? 1);
+        $what = $place
+            ? ($who !== '' ? 'a place in the <b>' . h($prog) . '</b> for <b>' . h($who) . '</b>' : ($places > 1 ? $places . ' places' : 'a place') . ' in the <b>' . h($prog) . '</b> for ' . ($places > 1 ? 'students' : 'a student') . ' who need support')
+            : 'a gift of <b>' . h($amount) . '</b> toward sponsorships for the <b>' . h($prog) . '</b>';
+        sgc_mail($order['email'], 'Thank you for sponsoring a student',
+            '<h1 style="font-family:Georgia,serif;font-weight:normal">Thank you, ' . h($first) . '.</h1>'
+            . '<p>We have received your sponsorship: ' . $what . ' (' . h($amount) . ').</p>'
+            . ($place && $who !== '' ? '<p>We will contact ' . h($who) . ' to help them enrol, and let you know once they are in.</p>' : '<p>We will use it to give a place to someone who could not otherwise join.</p>')
+            . $verse);
+        $rows = '';
+        foreach (['Sponsor' => $order['name'] . ' (' . $order['email'] . ')', 'Amount' => $amount, 'Programme' => $prog,
+                  'Type' => $place ? 'Full place' . ($places > 1 ? ' x' . $places : '') : 'Amount toward sponsorship',
+                  'Sponsoring' => trim($who . ($whoEmail !== '' ? ' (' . $whoEmail . ')' : '')), 'Note' => $m['note'] ?? ''] as $k => $v) {
+            if ($v === '') continue;
+            $rows .= '<tr><td style="padding:4px 8px;color:#666">' . h($k) . '</td><td style="padding:4px 8px">' . h($v) . '</td></tr>';
+        }
+        sgc_mail($cfg['admin_email'], 'New sponsorship: ' . $prog . ' (' . $amount . ')',
+            '<table style="border-collapse:collapse;font-size:14px">' . $rows . '</table>'
+            . ($place && $who !== '' ? '<p><b>Action:</b> contact ' . h($who) . ' to enrol them' . ($prog === 'Spiritual Growth Bootcamp' ? ' (they still fill in the application; their $50 is covered).' : '.') . '</p>' : ''));
+    }
+
+    // Keep a list of givers in Sender (best effort).
+    $group = $cfg['sender_group_givers'] ?? SGC_SENDER_GIVERS_GROUP;
+    if (!empty($cfg['sender_api_token']) && $group && $order['email']) {
+        $parts = explode(' ', trim((string)$order['name']), 2);
+        $r = sgc_http_json('POST', 'https://api.sender.net/v2/subscribers', $cfg['sender_api_token'],
+            ['email' => $order['email'], 'firstname' => $parts[0] ?? '', 'lastname' => $parts[1] ?? '', 'groups' => [$group], 'trigger_automation' => false]);
+        if (!$r['ok']) $r = sgc_http_json('POST', 'https://api.sender.net/v2/subscribers/groups/' . rawurlencode($group), $cfg['sender_api_token'], ['subscribers' => [$order['email']], 'trigger_automation' => false]);
+        if (!$r['ok']) sgc_log('sender', 'Giver not added', ['status' => $r['status']]);
     }
 }
 

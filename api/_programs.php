@@ -3,7 +3,7 @@
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === realpath(__FILE__)) { http_response_code(404); exit; }
 return [
     'doctrine' => ['name' => 'School of Doctrine', 'page' => '/school-of-doctrine', 'partner' => false, 'sender_group' => 'School of Doctrine', 'sender_group_id' => 'b2oGZA'],
-    'prayer' => ['name' => 'School of Prayer', 'page' => '/school-of-prayer', 'partner' => false, 'sender_group' => 'School of Prayer', 'sender_group_id' => 'bYnVLY'],
+    'prayer' => ['name' => 'School of Prayer', 'page' => '/school-of-prayer', 'partner' => false, 'sender_group' => 'School of Prayer', 'sender_group_id' => 'bYnVLY', 'register' => true, 'starts' => 'January 15, 2027'],
     'missions' => ['name' => 'Missions & Apologetics', 'page' => '/missions-and-apologetics', 'partner' => false, 'sender_group' => 'School of Missions & Apologetics', 'sender_group_id' => 'e3pY8p'],
     'prophetic' => ['name' => 'Prophetic School', 'page' => '/prophetic-school', 'partner' => false, 'sender_group' => 'Prophetic School', 'sender_group_id' => 'eZoZMg'],
     'spirit' => ['name' => 'School of the Spirit', 'page' => '/school-of-the-spirit', 'partner' => true, 'sender_group' => 'School of the spirit', 'sender_group_id' => 'e1nVZq'],

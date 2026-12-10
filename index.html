@@ -376,6 +376,20 @@ body.loading .hero-in>*{animation-play-state:paused}
 }
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="give-css">
+.btn-give{position:relative;background:linear-gradient(135deg,#E33A2C,#C21B1B);color:#F2EFE9;box-shadow:0 0 0 0 rgba(227,58,44,.55);animation:givePulse 2.6s ease-out infinite}
+.btn-give svg{width:15px;height:15px;flex:none}
+.btn-give:hover{background:linear-gradient(135deg,#F04A3C,#D02222);transform:translateY(-2px);box-shadow:0 10px 36px rgba(194,27,27,.55);animation:none}
+@keyframes givePulse{0%{box-shadow:0 0 0 0 rgba(227,58,44,.55)}70%{box-shadow:0 0 0 12px rgba(227,58,44,0)}100%{box-shadow:0 0 0 0 rgba(227,58,44,0)}}
+@media (prefers-reduced-motion:reduce){.btn-give{animation:none}}
+.give-slot{padding:16px 20px 4px}
+.give-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(227,58,44,.95),rgba(150,16,20,.95));color:#F2EFE9;box-shadow:0 12px 30px rgba(194,27,27,.35);transition:transform .25s,box-shadow .25s}
+.give-item:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(194,27,27,.5)}
+.give-item>svg:first-child{width:22px;height:22px;flex:none}
+.give-item b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.give-item small{display:block;font-size:13px;opacity:.85;line-height:1.35}
+.give-item .go{width:16px;height:16px;margin-left:auto;flex:none}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NL8KJXQK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
@@ -442,7 +456,7 @@ body.loading .hero-in>*{animation-play-state:paused}
    <a class="ico" href="#programmes"><svg><use href="#i-sprout"/></svg><span>Programmes</span></a>
    <a class="ico" href="#meetings"><svg><use href="#i-cal"/></svg><span>Meetings</span></a>
    <a class="ico" href="#resources"><svg><use href="#i-book"/></svg><span>Resources</span></a>
-   <a class="btn btn-red" href="/apply">Apply</a>
+   <a class="btn btn-give" href="/give"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4.3.4.9.4 1.2 0 .8-1.2 2.2-2.4 4.4-2.4 3.9 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21Z"/></svg><span>Give</span></a>
   </nav>
  </div>
 </header>
@@ -455,6 +469,7 @@ body.loading .hero-in>*{animation-play-state:paused}
   <button class="d-close" id="closeMenu" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
  </div>
  <div class="d-body">
+  <div class="give-slot"><a class="give-item" href="/give"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4.5 6 4.5c2.2 0 3.6 1.2 4.4 2.4.3.4.9.4 1.2 0 .8-1.2 2.2-2.4 4.4-2.4 3.9 0 5.6 4.1 4 7.2C19.5 16.4 12 21 12 21Z"/></svg><span><b>Give</b><small>Give monthly or sponsor a student</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="d-group">
    <h4>Foundations</h4>
    <a class="d-item" href="/bootcamp"><svg><use href="#i-sprout"/></svg><span><b>Spiritual Growth Bootcamp</b><small>90 days online, cohort-based</small></span><svg class="chev"><use href="#i-chev"/></svg></a>
@@ -500,7 +515,7 @@ body.loading .hero-in>*{animation-play-state:paused}
   <div class="hero-row">
    <p>The School of Spiritual Growth is a free, 90-day guided journey of reading, writing, praying and meditating on Scripture, walked together in community and under supervision.</p>
    <div class="hero-ctas">
-    <a class="btn btn-red" href="/apply">Apply for <span data-cohort="short">the next cohort</span> <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-red" href="/bootcamp">Apply for <span data-cohort="short">the next cohort</span> <svg><use href="#i-arrow"/></svg></a>
     <a class="btn btn-line" href="#programmes">Explore programmes</a>
    </div>
   </div>
@@ -578,12 +593,12 @@ body.loading .hero-in>*{animation-play-state:paused}
     <h3>Spiritual Growth Bootcamp</h3>
     <p>A 90-day online programme that gives a comprehensive overview of all ten spiritual emphases, with daily devotion, journaling, activation meetings and one-on-one mentorship.</p>
     <div class="facts"><span>90 days</span><span>Online</span><span>Cohort-based</span><span>Free</span><span>Application screened</span></div>
-    <a class="btn btn-red" href="/apply">Apply for <span data-cohort="short">the next cohort</span> <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-red" href="/bootcamp">Apply for <span data-cohort="short">the next cohort</span> <svg><use href="#i-arrow"/></svg></a>
    </article>
 
    <div class="adv">
     <div class="adv-h rv"><b>Advance Programme</b><span class="label">Specialist tracks</span></div>
-    <a class="track-row rv d1" href="/school-of-prayer"><span class="ic"><svg><use href="#i-flame"/></svg></span><span><b>School of Prayer</b><small>Forty days that build a lifelong altar</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
+    <a class="track-row rv d1" href="/school-of-prayer"><span class="ic"><svg><use href="#i-flame"/></svg></span><span><b>School of Prayer</b><small>Free · starts January 15, 2027</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
     <a class="track-row rv d1" href="/prophetic-school"><span class="ic"><svg><use href="#i-eye"/></svg></span><span><b>Prophetic School</b><small>Sensitivity to the voice of God</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
     <a class="track-row rv d2" href="/school-of-the-spirit"><span class="ic"><svg><use href="#i-dove"/></svg></span><span><b>School of the Spirit</b><small>The person, gifts and power of the Holy Spirit</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
     <a class="track-row rv d2" href="/school-of-doctrine"><span class="ic"><svg><use href="#i-scroll"/></svg></span><span><b>School of Doctrine</b><small>The foundations of what we believe</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
