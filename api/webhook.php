@@ -202,6 +202,8 @@ function fulfil_gift(array $session, array $order): void {
     $first = strtok((string)$order['name'], ' ') ?: 'friend';
     $site = rtrim($cfg['site_url'], '/');
     $verse = '<p style="font-style:italic;color:#555">"Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver." 2 Corinthians 9:7</p>';
+    // Stripe customer portal sign-in link (live mode only; donors sign in with their email).
+    if (empty($cfg['giving_portal_url']) && sgc_livemode()) $cfg['giving_portal_url'] = 'https://billing.stripe.com/p/login/4gMaERfaSgm8cdKbgJawo00';
     $manage = !empty($cfg['giving_portal_url'])
         ? '<p>You can change or cancel your monthly gift at any time here: <a href="' . h($cfg['giving_portal_url']) . '" style="color:#C21B1B">manage my monthly gift</a>.</p>'
         : '<p>To change or cancel your monthly gift at any time, simply reply to this email.</p>';
